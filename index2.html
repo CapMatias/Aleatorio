@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="PT-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liquido</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        body, html, #app {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden; 
+        }
+
+        body {
+            touch-action: none; 
+            background-color: #000;
+        }
+
+        #app {
+            height: 100%;
+            font-family: "Montserrat", sans-serif;
+            position: relative;
+        }
+
+        #canvas {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        /* Animated Blue Overlay */
+        .multicolor-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #000836, #0033cc, #00d4ff, #0033cc, #000836);
+            background-size: 400% 400%;
+            animation: gradientFlow 12s ease infinite;
+            mix-blend-mode: color; 
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .text-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            pointer-events: none;
+            width: 100%;
+            text-align: center;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        .text-container h1 {
+            color: #ffffff;
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin: 0;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="app">
+        <canvas id="canvas"></canvas>
+        <div class="multicolor-overlay"></div>
+        
+        <div class="text-container">
+            <h1>Efeito de Líquido</h1>
+        </div>
+    </div>
+
+    <script type="module">
+        import LiquidBackground from 'https://cdn.jsdelivr.net/npm/threejs-components@0.0.27/build/backgrounds/liquid1.min.js';
+
+        const app = LiquidBackground(document.getElementById('canvas'));
+        
+        app.liquidPlane.material.metalness = 0.85;
+        app.liquidPlane.material.roughness = 0.15;
+        
+        app.liquidPlane.material.color.set('#ffffff'); 
+        
+        app.liquidPlane.uniforms.displacementScale.value = 5;
+        
+        app.setRain(false);
+    </script>
+</body>
+</html>
