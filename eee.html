@@ -1,284 +1,3602 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Coca-Cola 3D Animation</title>
-<style>
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Academia dos Monstros – O maior centro de treinamento de Saquarema. Musculação, funcional, dança e mais. Nota 4,9 no Google. Quem é monstro não para."
+    />
+    <meta
+      name="keywords"
+      content="academia saquarema, musculação saquarema, academia dos monstros, treino saquarema, CF dos Monstros"
+    />
+    <meta property="og:title" content="Academia dos Monstros | Saquarema" />
+    <meta
+      property="og:description"
+      content="O maior centro de treinamento de Saquarema. Quem é monstro não para."
+    />
+    <title>Academia dos Monstros | Saquarema</title>
 
-  body {
-    background: #0a0a0a;
-    overflow: hidden;
-    font-family: 'Arial', sans-serif;
-  }
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
 
-  canvas {
-    display: block;
-  }
+    <!-- AOS Animation -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
 
-  .overlay-text {
-    position: fixed;
-    top: 40px;
-    left: 40px;
-    z-index: 10;
-    color: #fff;
-    pointer-events: none;
-  }
+    <!-- Swiper -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
 
-  .overlay-text h1 {
-    font-size: 3rem;
-    font-weight: 900;
-    color: #e61a1a;
-    text-transform: uppercase;
-    letter-spacing: 4px;
-    text-shadow: 0 0 20px rgba(230, 26, 26, 0.6),
-                 0 0 40px rgba(230, 26, 26, 0.3);
-    animation: textPulse 2s ease-in-out infinite;
-  }
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
 
-  .overlay-text p {
-    font-size: 1.1rem;
-    color: rgba(255, 255, 255, 0.7);
-    margin-top: 8px;
-    letter-spacing: 6px;
-    text-transform: uppercase;
-  }
+    <style>
+      /* ============================================================
+   RESET & BASE
+   ============================================================ */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --black: #050608;
+        --dark: #0b0d14;
+        --dark2: #111420;
+        --dark3: #161924;
+        --blue: #0057ff;
+        --blue-light: #3a8bff;
+        --neon: #00c2ff;
+        --neon2: #00e5ff;
+        --red: #ff1a2e;
+        --white: #f5f7ff;
+        --gray: #8a8fa8;
+        --glass: rgba(255, 255, 255, 0.04);
+        --glass-border: rgba(255, 255, 255, 0.08);
+        --font-display: "Bebas Neue", cursive;
+        --font-cond: "Barlow Condensed", sans-serif;
+        --font-body: "Barlow", sans-serif;
+      }
+      html {
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+      }
+      body {
+        background: var(--black);
+        color: var(--white);
+        font-family: var(--font-body);
+        overflow-x: hidden;
+        cursor: none;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      button {
+        cursor: none;
+        border: none;
+        outline: none;
+        background: none;
+      }
+      ul {
+        list-style: none;
+      }
 
-  .bottom-text {
-    position: fixed;
-    bottom: 40px;
-    width: 100%;
-    text-align: center;
-    z-index: 10;
-    pointer-events: none;
-  }
+      /* Custom cursor */
+      .cursor {
+        width: 12px;
+        height: 12px;
+        background: var(--neon);
+        border-radius: 50%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 99999;
+        transition:
+          transform 0.1s,
+          background 0.2s;
+        mix-blend-mode: screen;
+      }
+      .cursor-ring {
+        width: 36px;
+        height: 36px;
+        border: 1.5px solid rgba(0, 194, 255, 0.5);
+        border-radius: 50%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 99998;
+        transition:
+          transform 0.15s ease,
+          opacity 0.3s;
+      }
+      body:hover .cursor {
+        opacity: 1;
+      }
 
-  .bottom-text p {
-    color: rgba(255, 255, 255, 0.4);
-    font-size: 0.9rem;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-  }
+      /* Scrollbar */
+      ::-webkit-scrollbar {
+        width: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--dark);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--blue);
+        border-radius: 2px;
+      }
 
-  @keyframes textPulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.8; }
-  }
+      /* ============================================================
+   LOADING SCREEN
+   ============================================================ */
+      #loader {
+        position: fixed;
+        inset: 0;
+        background: var(--black);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 99999;
+        transition:
+          opacity 0.6s ease,
+          visibility 0.6s;
+      }
+      #loader.hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+      .loader-logo {
+        font-family: var(--font-display);
+        font-size: clamp(2.5rem, 8vw, 6rem);
+        letter-spacing: 4px;
+        background: linear-gradient(
+          135deg,
+          var(--white) 0%,
+          var(--neon) 50%,
+          var(--blue) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: pulseGlow 1.5s ease-in-out infinite;
+      }
+      .loader-sub {
+        font-family: var(--font-cond);
+        font-size: 1rem;
+        letter-spacing: 8px;
+        color: var(--gray);
+        margin-top: 8px;
+        text-transform: uppercase;
+      }
+      .loader-bar {
+        width: 200px;
+        height: 2px;
+        background: var(--dark3);
+        margin-top: 32px;
+        border-radius: 2px;
+        overflow: hidden;
+      }
+      .loader-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--blue), var(--neon));
+        animation: loadFill 2s ease forwards;
+        border-radius: 2px;
+      }
+      @keyframes loadFill {
+        to {
+          width: 100%;
+        }
+      }
+      @keyframes pulseGlow {
+        0%,
+        100% {
+          filter: drop-shadow(0 0 20px rgba(0, 194, 255, 0.3));
+        }
+        50% {
+          filter: drop-shadow(0 0 40px rgba(0, 194, 255, 0.7));
+        }
+      }
 
-  .vignette {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.7) 100%);
-    pointer-events: none;
-    z-index: 5;
-  }
-</style>
-</head>
-<body>
+      /* ============================================================
+   NAVBAR
+   ============================================================ */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        padding: 0 5%;
+        height: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        transition: all 0.4s ease;
+      }
+      nav.scrolled {
+        background: rgba(5, 6, 8, 0.92);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--glass-border);
+        height: 60px;
+      }
+      .nav-logo {
+        font-family: var(--font-display);
+        font-size: 1.6rem;
+        letter-spacing: 2px;
+        background: linear-gradient(135deg, var(--white), var(--neon));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .nav-logo span {
+        color: var(--red);
+        -webkit-text-fill-color: var(--red);
+      }
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        align-items: center;
+      }
+      .nav-links a {
+        font-family: var(--font-cond);
+        font-size: 0.95rem;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--gray);
+        transition: color 0.3s;
+        position: relative;
+      }
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--neon);
+        transition: width 0.3s;
+      }
+      .nav-links a:hover {
+        color: var(--white);
+      }
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+      .nav-cta {
+        background: linear-gradient(135deg, var(--blue), var(--neon));
+        color: var(--white) !important;
+        padding: 8px 20px;
+        border-radius: 4px;
+        font-weight: 700 !important;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s !important;
+      }
+      .nav-cta:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0, 87, 255, 0.4);
+      }
+      .nav-cta::after {
+        display: none !important;
+      }
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: none;
+        padding: 4px;
+      }
+      .hamburger span {
+        width: 24px;
+        height: 2px;
+        background: var(--white);
+        transition: all 0.3s;
+        border-radius: 2px;
+      }
+      .hamburger.open span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+      }
+      .hamburger.open span:nth-child(2) {
+        opacity: 0;
+      }
+      .hamburger.open span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -5px);
+      }
 
-<div class="overlay-text">
-  <h1>Coca-Cola</h1>
-  <p>Taste The Feeling</p>
-</div>
+      /* Mobile nav */
+      .mobile-nav {
+        position: fixed;
+        inset: 0;
+        top: 60px;
+        background: rgba(5, 6, 8, 0.97);
+        backdrop-filter: blur(30px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2.5rem;
+        transform: translateX(100%);
+        transition: transform 0.4s cubic-bezier(0.77, 0, 0.18, 1);
+        z-index: 999;
+      }
+      .mobile-nav.open {
+        transform: translateX(0);
+      }
+      .mobile-nav a {
+        font-family: var(--font-display);
+        font-size: 2.5rem;
+        letter-spacing: 2px;
+        color: var(--white);
+        transition: color 0.3s;
+      }
+      .mobile-nav a:hover {
+        color: var(--neon);
+      }
 
-<div class="bottom-text">
-  <p>3D Experience</p>
-</div>
+      /* ============================================================
+   HERO
+   ============================================================ */
+      .hero {
+        min-height: 100vh;
+        position: relative;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        padding: 0 5%;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse 60% 80% at 70% 50%,
+            rgba(0, 87, 255, 0.18) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse 40% 60% at 20% 80%,
+            rgba(255, 26, 46, 0.12) 0%,
+            transparent 60%
+          ),
+          linear-gradient(180deg, var(--black) 0%, var(--dark) 100%);
+        z-index: 0;
+      }
+      .hero-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(0, 87, 255, 0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 87, 255, 0.06) 1px, transparent 1px);
+        background-size: 60px 60px;
+        z-index: 0;
+        mask-image: linear-gradient(
+          180deg,
+          transparent 0%,
+          rgba(0, 0, 0, 0.8) 20%,
+          rgba(0, 0, 0, 0.8) 80%,
+          transparent 100%
+        );
+      }
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 780px;
+        padding-top: 80px;
+      }
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        border-radius: 100px;
+        padding: 6px 16px;
+        font-family: var(--font-cond);
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--neon);
+        margin-bottom: 24px;
+        backdrop-filter: blur(10px);
+      }
+      .hero-badge i {
+        color: var(--neon);
+        font-size: 0.7rem;
+      }
+      .hero-title {
+        font-family: var(--font-display);
+        font-size: clamp(4rem, 10vw, 9rem);
+        line-height: 0.92;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+      .hero-title .line1 {
+        background: linear-gradient(
+          135deg,
+          var(--white) 0%,
+          rgba(245, 247, 255, 0.7) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        display: block;
+      }
+      .hero-title .line2 {
+        background: linear-gradient(
+          135deg,
+          var(--neon) 0%,
+          var(--blue-light) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        display: block;
+        filter: drop-shadow(0 0 30px rgba(0, 194, 255, 0.4));
+      }
+      .hero-title .line3 {
+        -webkit-text-fill-color: transparent;
+        -webkit-text-stroke: 2px rgba(245, 247, 255, 0.25);
+        display: block;
+      }
+      .hero-sub {
+        font-family: var(--font-cond);
+        font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+        font-weight: 400;
+        color: var(--gray);
+        margin-top: 20px;
+        letter-spacing: 1px;
+      }
+      .hero-sub strong {
+        color: var(--white);
+        font-weight: 700;
+      }
+      .hero-ctas {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 36px;
+      }
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: linear-gradient(135deg, var(--blue), var(--neon));
+        color: var(--white);
+        font-family: var(--font-cond);
+        font-size: 1rem;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        padding: 16px 32px;
+        border-radius: 6px;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+      .btn-primary::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, var(--neon), var(--blue));
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 40px rgba(0, 87, 255, 0.5);
+      }
+      .btn-primary:hover::before {
+        opacity: 1;
+      }
+      .btn-primary span,
+      .btn-primary i {
+        position: relative;
+        z-index: 1;
+      }
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: transparent;
+        color: var(--white);
+        font-family: var(--font-cond);
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        padding: 15px 32px;
+        border-radius: 6px;
+        border: 1.5px solid var(--glass-border);
+        transition: all 0.3s;
+        backdrop-filter: blur(10px);
+      }
+      .btn-secondary:hover {
+        border-color: var(--neon);
+        color: var(--neon);
+        background: rgba(0, 194, 255, 0.06);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 24px rgba(0, 194, 255, 0.2);
+      }
+      .hero-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        margin-top: 48px;
+      }
+      .hero-stat {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .hero-stat-icon {
+        width: 40px;
+        height: 40px;
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(10px);
+      }
+      .hero-stat-icon i {
+        color: var(--neon);
+        font-size: 0.9rem;
+      }
+      .hero-stat-text {
+        font-family: var(--font-cond);
+        font-weight: 700;
+        font-size: 0.95rem;
+        line-height: 1.3;
+      }
+      .hero-stat-text small {
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 400;
+        color: var(--gray);
+        letter-spacing: 0.5px;
+      }
+      .hero-visual {
+        position: absolute;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: 50%;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .hero-visual-inner {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-visual-inner::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(
+            90deg,
+            var(--black) 0%,
+            transparent 30%,
+            transparent 70%,
+            var(--black) 100%
+          ),
+          linear-gradient(
+            0deg,
+            var(--black) 0%,
+            transparent 20%,
+            transparent 80%,
+            var(--black) 100%
+          );
+        z-index: 2;
+      }
+      .hero-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.5;
+        filter: saturate(0.4) contrast(1.2);
+      }
+      .hero-glow {
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        border-radius: 50%;
+        filter: blur(120px);
+        pointer-events: none;
+      }
+      .glow-blue {
+        background: rgba(0, 87, 255, 0.3);
+        top: 20%;
+        right: 10%;
+        z-index: 1;
+      }
+      .glow-red {
+        background: rgba(255, 26, 46, 0.15);
+        bottom: 20%;
+        left: 5%;
+        z-index: 1;
+      }
 
-<div class="vignette"></div>
+      /* Scroll indicator */
+      .scroll-indicator {
+        position: absolute;
+        bottom: 32px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        z-index: 2;
+      }
+      .scroll-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--neon);
+        animation: scrollBounce 2s ease-in-out infinite;
+      }
+      .scroll-line {
+        width: 1px;
+        height: 40px;
+        background: linear-gradient(180deg, var(--neon), transparent);
+        animation: scrollLine 2s ease-in-out infinite;
+      }
+      @keyframes scrollBounce {
+        0%,
+        100% {
+          opacity: 0.3;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+      @keyframes scrollLine {
+        0%,
+        100% {
+          transform: scaleY(1);
+        }
+        50% {
+          transform: scaleY(0.5);
+        }
+      }
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+      /* ============================================================
+   SECTION COMMONS
+   ============================================================ */
+      section {
+        padding: 100px 5%;
+      }
+      .section-header {
+        text-align: center;
+        margin-bottom: 64px;
+      }
+      .section-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font-cond);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--neon);
+        margin-bottom: 16px;
+      }
+      .section-label::before,
+      .section-label::after {
+        content: "";
+        display: inline-block;
+        width: 30px;
+        height: 1px;
+        background: var(--neon);
+        opacity: 0.5;
+      }
+      .section-title {
+        font-family: var(--font-display);
+        font-size: clamp(2.5rem, 6vw, 5rem);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        line-height: 1;
+      }
+      .section-title span {
+        background: linear-gradient(135deg, var(--neon), var(--blue-light));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .section-desc {
+        font-size: 1rem;
+        line-height: 1.7;
+        color: var(--gray);
+        max-width: 540px;
+        margin: 16px auto 0;
+      }
 
-<script>
-// ===================== SCENE SETUP =====================
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x080808);
-scene.fog = new THREE.FogExp2(0x080808, 0.035);
+      /* ============================================================
+   SOBRE
+   ============================================================ */
+      .sobre {
+        background: var(--dark);
+        position: relative;
+        overflow: hidden;
+      }
+      .sobre::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse 70% 70% at 30% 50%,
+          rgba(0, 87, 255, 0.08) 0%,
+          transparent 60%
+        );
+      }
+      .sobre-inner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+      }
+      .sobre-visual {
+        position: relative;
+      }
+      .sobre-img-main {
+        width: 100%;
+        border-radius: 12px;
+        border: 1px solid var(--glass-border);
+        filter: saturate(0.7) contrast(1.1);
+        aspect-ratio: 4/5;
+        object-fit: cover;
+        background: var(--dark3);
+      }
+      .sobre-img-accent {
+        position: absolute;
+        bottom: -24px;
+        right: -24px;
+        width: 55%;
+        border-radius: 10px;
+        border: 2px solid var(--neon);
+        filter: saturate(0.6) contrast(1.1);
+        aspect-ratio: 3/2;
+        object-fit: cover;
+        background: var(--dark2);
+        box-shadow: 0 0 40px rgba(0, 194, 255, 0.2);
+      }
+      .sobre-badge-float {
+        position: absolute;
+        top: -16px;
+        left: -16px;
+        background: linear-gradient(135deg, var(--blue), var(--neon));
+        border-radius: 10px;
+        padding: 12px 20px;
+        font-family: var(--font-display);
+        font-size: 1.8rem;
+        line-height: 1;
+        letter-spacing: 1px;
+        box-shadow: 0 8px 32px rgba(0, 87, 255, 0.5);
+      }
+      .sobre-badge-float small {
+        display: block;
+        font-family: var(--font-cond);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        opacity: 0.8;
+      }
+      .sobre-text .section-label {
+        justify-content: flex-start;
+      }
+      .sobre-text .section-label::before {
+        display: none;
+      }
+      .sobre-text .section-title {
+        text-align: left;
+      }
+      .sobre-desc {
+        font-size: 1rem;
+        line-height: 1.8;
+        color: var(--gray);
+        margin-top: 20px;
+      }
+      .sobre-desc strong {
+        color: var(--white);
+        font-weight: 600;
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1px;
+        margin-top: 40px;
+        background: var(--glass-border);
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--glass-border);
+      }
+      .stat-item {
+        background: var(--dark2);
+        padding: 24px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .stat-item::before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--neon),
+          transparent
+        );
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .stat-item:hover::before {
+        opacity: 1;
+      }
+      .stat-num {
+        font-family: var(--font-display);
+        font-size: 2.5rem;
+        line-height: 1;
+        background: linear-gradient(135deg, var(--white), var(--neon));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .stat-label {
+        font-family: var(--font-cond);
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--gray);
+        margin-top: 4px;
+      }
 
-const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
-camera.position.set(0, 2, 8);
+      /* ============================================================
+   MODALIDADES
+   ============================================================ */
+      .modalidades {
+        background: var(--black);
+        position: relative;
+      }
+      .modalidades::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse 50% 50% at 80% 20%,
+          rgba(0, 194, 255, 0.06) 0%,
+          transparent 60%
+        );
+      }
+      .modal-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        position: relative;
+        z-index: 1;
+      }
+      .modal-card {
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        border-radius: 12px;
+        padding: 32px 28px;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        backdrop-filter: blur(10px);
+        cursor: none;
+      }
+      .modal-card::before {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        border-radius: 14px;
+        background: linear-gradient(
+          135deg,
+          var(--neon),
+          var(--blue),
+          transparent,
+          transparent
+        );
+        opacity: 0;
+        transition: opacity 0.4s;
+        z-index: -1;
+      }
+      .modal-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          transparent 40%,
+          rgba(0, 87, 255, 0.1) 100%
+        );
+        opacity: 0;
+        transition: opacity 0.4s;
+        border-radius: 12px;
+      }
+      .modal-card:hover {
+        transform: translateY(-8px);
+        border-color: transparent;
+        box-shadow: 0 24px 60px rgba(0, 87, 255, 0.2);
+      }
+      .modal-card:hover::before {
+        opacity: 1;
+      }
+      .modal-card:hover::after {
+        opacity: 1;
+      }
+      .modal-icon {
+        width: 56px;
+        height: 56px;
+        background: linear-gradient(
+          135deg,
+          rgba(0, 87, 255, 0.2),
+          rgba(0, 194, 255, 0.1)
+        );
+        border: 1px solid rgba(0, 194, 255, 0.2);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+        transition: all 0.4s;
+        position: relative;
+        z-index: 1;
+      }
+      .modal-card:hover .modal-icon {
+        background: linear-gradient(135deg, var(--blue), var(--neon));
+        border-color: transparent;
+        box-shadow: 0 8px 24px rgba(0, 194, 255, 0.4);
+      }
+      .modal-icon i {
+        font-size: 1.3rem;
+        color: var(--neon);
+        transition: color 0.4s;
+      }
+      .modal-card:hover .modal-icon i {
+        color: var(--white);
+      }
+      .modal-name {
+        font-family: var(--font-display);
+        font-size: 1.8rem;
+        letter-spacing: 1px;
+        margin-bottom: 10px;
+        position: relative;
+        z-index: 1;
+      }
+      .modal-desc {
+        font-size: 0.9rem;
+        line-height: 1.6;
+        color: var(--gray);
+        margin-bottom: 24px;
+        position: relative;
+        z-index: 1;
+      }
+      .modal-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font-cond);
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--neon);
+        transition:
+          gap 0.3s,
+          color 0.3s;
+        position: relative;
+        z-index: 1;
+      }
+      .modal-btn:hover {
+        gap: 14px;
+        color: var(--white);
+      }
+      .modal-num {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        font-family: var(--font-display);
+        font-size: 3rem;
+        line-height: 1;
+        color: rgba(255, 255, 255, 0.04);
+        letter-spacing: -1px;
+        transition: color 0.4s;
+      }
+      .modal-card:hover .modal-num {
+        color: rgba(0, 194, 255, 0.08);
+      }
 
-const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.2;
-document.body.appendChild(renderer.domElement);
+      /* ============================================================
+   DIFERENCIAIS
+   ============================================================ */
+      .diferenciais {
+        background: var(--dark);
+        position: relative;
+        overflow: hidden;
+      }
+      .diferenciais::after {
+        content: "MONSTROS";
+        position: absolute;
+        font-family: var(--font-display);
+        font-size: 25vw;
+        color: rgba(255, 255, 255, 0.02);
+        bottom: -5%;
+        left: 50%;
+        transform: translateX(-50%);
+        pointer-events: none;
+        letter-spacing: 4px;
+        white-space: nowrap;
+      }
+      .dif-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 24px;
+        position: relative;
+        z-index: 1;
+      }
+      .dif-item {
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        border-radius: 12px;
+        padding: 32px 24px;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+      .dif-item::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        background: linear-gradient(180deg, var(--neon), var(--blue));
+        transform: scaleY(0);
+        transform-origin: bottom;
+        transition: transform 0.4s;
+        border-radius: 2px;
+      }
+      .dif-item:hover {
+        transform: translateY(-4px);
+        border-color: rgba(0, 194, 255, 0.15);
+        box-shadow: 0 12px 40px rgba(0, 87, 255, 0.15);
+      }
+      .dif-item:hover::before {
+        transform: scaleY(1);
+      }
+      .dif-icon-wrap {
+        width: 52px;
+        height: 52px;
+        border-radius: 10px;
+        background: linear-gradient(
+          135deg,
+          rgba(0, 87, 255, 0.15),
+          rgba(0, 194, 255, 0.08)
+        );
+        border: 1px solid rgba(0, 194, 255, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+        transition: all 0.3s;
+      }
+      .dif-item:hover .dif-icon-wrap {
+        background: linear-gradient(135deg, var(--blue), var(--neon));
+        border-color: transparent;
+        box-shadow: 0 6px 20px rgba(0, 194, 255, 0.3);
+      }
+      .dif-icon-wrap i {
+        color: var(--neon);
+        font-size: 1.2rem;
+        transition: color 0.3s;
+      }
+      .dif-item:hover .dif-icon-wrap i {
+        color: var(--white);
+      }
+      .dif-title {
+        font-family: var(--font-cond);
+        font-size: 1.2rem;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+      .dif-desc {
+        font-size: 0.9rem;
+        line-height: 1.6;
+        color: var(--gray);
+      }
 
-// ===================== CONTROLS =====================
-const controls = new THREE.OrbitControls(camera, renderer.domElement);
-controls.enableDamping = true;
-controls.dampingFactor = 0.05;
-controls.enablePan = false;
-controls.minDistance = 5;
-controls.maxDistance = 14;
-controls.maxPolarAngle = Math.PI / 1.8;
-controls.autoRotate = true;
-controls.autoRotateSpeed = 0.5;
+      /* ============================================================
+   HORÁRIOS
+   ============================================================ */
+      .horarios {
+        background: var(--black);
+        position: relative;
+        overflow: hidden;
+      }
+      .horarios-inner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+      }
+      .horarios-text .section-label {
+        justify-content: flex-start;
+      }
+      .horarios-text .section-label::before {
+        display: none;
+      }
+      .horarios-text .section-title {
+        text-align: left;
+      }
+      .horarios-text .section-desc {
+        margin: 16px 0 0;
+        text-align: left;
+      }
+      .horarios-highlight {
+        margin-top: 32px;
+        background: linear-gradient(
+          135deg,
+          rgba(0, 87, 255, 0.15),
+          rgba(0, 194, 255, 0.08)
+        );
+        border: 1px solid rgba(0, 194, 255, 0.2);
+        border-radius: 10px;
+        padding: 20px 24px;
+        font-family: var(--font-cond);
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--neon);
+        letter-spacing: 0.5px;
+      }
+      .horarios-highlight i {
+        margin-right: 8px;
+        opacity: 0.7;
+      }
+      .horarios-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .horario-block {
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        border-radius: 12px;
+        padding: 28px 32px;
+        position: relative;
+        overflow: hidden;
+      }
+      .horario-block::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          var(--blue),
+          var(--neon),
+          transparent
+        );
+      }
+      .horario-period {
+        font-family: var(--font-cond);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--neon);
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .horario-period i {
+        font-size: 0.7rem;
+      }
+      .horario-times {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .time-pill {
+        background: var(--dark2);
+        border: 1px solid var(--glass-border);
+        border-radius: 6px;
+        padding: 10px 20px;
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        letter-spacing: 1px;
+        transition: all 0.3s;
+      }
+      .time-pill:hover {
+        background: linear-gradient(135deg, var(--blue), var(--neon));
+        border-color: transparent;
+        transform: scale(1.05);
+        box-shadow: 0 4px 20px rgba(0, 194, 255, 0.3);
+      }
 
-// ===================== POST PROCESSING (BLOOM) =====================
-const composer = new THREE.EffectComposer(renderer);
-const renderPass = new THREE.RenderPass(scene, camera);
-composer.addPass(renderPass);
+      /* ============================================================
+   DEPOIMENTOS
+   ============================================================ */
+      .depoimentos {
+        background: var(--dark);
+        overflow: hidden;
+        position: relative;
+      }
+      .depoimentos::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse 60% 60% at 50% 50%,
+          rgba(0, 87, 255, 0.07) 0%,
+          transparent 60%
+        );
+      }
+      .swiper {
+        width: 100%;
+        padding-bottom: 60px !important;
+      }
+      .swiper-slide {
+        height: auto;
+      }
+      .dep-card {
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        border-radius: 16px;
+        padding: 36px 32px;
+        position: relative;
+        height: 100%;
+        backdrop-filter: blur(10px);
+      }
+      .dep-quote {
+        font-size: 4rem;
+        line-height: 0.5;
+        font-family: Georgia, serif;
+        color: var(--neon);
+        opacity: 0.3;
+        margin-bottom: 16px;
+        display: block;
+      }
+      .dep-text {
+        font-size: 1rem;
+        line-height: 1.7;
+        color: rgba(245, 247, 255, 0.8);
+        margin-bottom: 24px;
+        font-style: italic;
+      }
+      .dep-stars {
+        display: flex;
+        gap: 4px;
+        margin-bottom: 20px;
+      }
+      .dep-stars i {
+        color: #ffd700;
+        font-size: 0.9rem;
+      }
+      .dep-author {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .dep-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--blue), var(--neon));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-display);
+        font-size: 1.2rem;
+        flex-shrink: 0;
+      }
+      .dep-info strong {
+        display: block;
+        font-family: var(--font-cond);
+        font-size: 0.95rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+      .dep-info small {
+        font-size: 0.8rem;
+        color: var(--gray);
+      }
+      .swiper-pagination-bullet {
+        background: var(--gray) !important;
+        opacity: 0.5 !important;
+      }
+      .swiper-pagination-bullet-active {
+        background: var(--neon) !important;
+        opacity: 1 !important;
+        width: 24px !important;
+        border-radius: 3px !important;
+      }
+      .dep-google {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        justify-content: center;
+        margin-bottom: 48px;
+      }
+      .dep-google-score {
+        font-family: var(--font-display);
+        font-size: 3.5rem;
+        background: linear-gradient(135deg, var(--white), var(--neon));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .dep-google-meta {
+        font-family: var(--font-cond);
+        font-size: 0.95rem;
+        font-weight: 600;
+      }
+      .dep-google-meta small {
+        display: block;
+        color: var(--gray);
+        font-size: 0.8rem;
+        font-weight: 400;
+      }
+      .dep-google-stars {
+        display: flex;
+        gap: 4px;
+        margin-top: 4px;
+      }
+      .dep-google-stars i {
+        color: #ffd700;
+      }
 
-const bloomPass = new THREE.UnrealBloomPass(
-  new THREE.Vector2(window.innerWidth, window.innerHeight),
-  1.5, 0.4, 0.85
-);
-bloomPass.threshold = 0.2;
-bloomPass.strength = 2.0;
-bloomPass.radius = 0.8;
-composer.addPass(bloomPass);
+      /* ============================================================
+   INSTAGRAM
+   ============================================================ */
+      .instagram {
+        background: var(--black);
+      }
+      .ig-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+        margin-bottom: 40px;
+      }
+      .ig-item {
+        aspect-ratio: 1;
+        background: var(--dark2);
+        border-radius: 4px;
+        overflow: hidden;
+        position: relative;
+        cursor: none;
+      }
+      .ig-item-inner {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--dark3);
+        position: relative;
+        overflow: hidden;
+        transition: all 0.4s;
+      }
+      .ig-item-inner::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(0, 87, 255, 0.5),
+          rgba(0, 194, 255, 0.3)
+        );
+        opacity: 0;
+        transition: opacity 0.4s;
+        z-index: 1;
+      }
+      .ig-item:hover .ig-item-inner::before {
+        opacity: 1;
+      }
+      .ig-icon {
+        font-size: 2rem;
+        color: rgba(255, 255, 255, 0.1);
+        transition: all 0.4s;
+      }
+      .ig-item:hover .ig-icon {
+        color: var(--white);
+        transform: scale(1.2);
+      }
+      .ig-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2;
+        opacity: 0;
+        transition: opacity 0.4s;
+      }
+      .ig-item:hover .ig-overlay {
+        opacity: 1;
+      }
+      .ig-overlay i {
+        color: var(--white);
+        font-size: 1.5rem;
+      }
 
-// ===================== LIGHTING =====================
-const ambientLight = new THREE.AmbientLight(0x222222, 0.5);
-scene.add(ambientLight);
+      /* Fake IG placeholder content */
+      .ig-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 8px;
+        background: var(--dark3);
+      }
+      .ig-ph-1 {
+        background: linear-gradient(135deg, #0d1b2a 0%, #1a2744 100%);
+      }
+      .ig-ph-2 {
+        background: linear-gradient(135deg, #0a0f1a 0%, #0d1b2a 100%);
+      }
+      .ig-ph-3 {
+        background: linear-gradient(135deg, #1a0a0d 0%, #2a0d14 100%);
+      }
 
-const mainLight = new THREE.SpotLight(0xffffff, 1.5);
-mainLight.position.set(5, 10, 5);
-mainLight.castShadow = true;
-mainLight.shadow.mapSize.width = 2048;
-mainLight.shadow.mapSize.height = 2048;
-scene.add(mainLight);
+      .ig-follow-btn {
+        display: flex;
+        justify-content: center;
+      }
 
-const redLight1 = new THREE.PointLight(0xe61a1a, 3, 15);
-redLight1.position.set(-3, 3, 3);
-scene.add(redLight1);
+      /* ============================================================
+   CONTATO
+   ============================================================ */
+      .contato {
+        background: var(--dark);
+        position: relative;
+        overflow: hidden;
+      }
+      .contato::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse 60% 60% at 80% 20%,
+          rgba(255, 26, 46, 0.08) 0%,
+          transparent 60%
+        );
+      }
+      .contato-inner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        position: relative;
+        z-index: 1;
+      }
+      .contato-info .section-label {
+        justify-content: flex-start;
+      }
+      .contato-info .section-label::before {
+        display: none;
+      }
+      .contato-info .section-title {
+        text-align: left;
+      }
+      .info-items {
+        margin-top: 32px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .info-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        border-radius: 10px;
+        padding: 16px 20px;
+        transition: all 0.3s;
+      }
+      .info-item:hover {
+        border-color: rgba(0, 194, 255, 0.2);
+        background: rgba(0, 87, 255, 0.06);
+      }
+      .info-item-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, var(--blue), var(--neon));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .info-item-icon i {
+        color: var(--white);
+        font-size: 0.9rem;
+      }
+      .info-item-text strong {
+        display: block;
+        font-family: var(--font-cond);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--gray);
+        margin-bottom: 2px;
+      }
+      .info-item-text span {
+        font-size: 0.95rem;
+        line-height: 1.5;
+      }
+      .map-container {
+        margin-top: 24px;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--glass-border);
+        height: 200px;
+        background: var(--dark3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+      .map-container iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+        filter: invert(0.9) hue-rotate(190deg) saturate(0.5);
+      }
+      .contact-form {
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        border-radius: 16px;
+        padding: 40px 36px;
+        backdrop-filter: blur(10px);
+      }
+      .form-title {
+        font-family: var(--font-display);
+        font-size: 2rem;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+      }
+      .form-sub {
+        font-size: 0.9rem;
+        color: var(--gray);
+        margin-bottom: 28px;
+      }
+      .form-group {
+        margin-bottom: 16px;
+      }
+      .form-group label {
+        display: block;
+        font-family: var(--font-cond);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--gray);
+        margin-bottom: 8px;
+      }
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        background: var(--dark2);
+        border: 1px solid var(--glass-border);
+        border-radius: 8px;
+        padding: 14px 16px;
+        color: var(--white);
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        transition:
+          border-color 0.3s,
+          box-shadow 0.3s;
+        outline: none;
+        -webkit-appearance: none;
+      }
+      .form-group select option {
+        background: var(--dark2);
+        color: var(--white);
+      }
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        border-color: var(--neon);
+        box-shadow: 0 0 0 3px rgba(0, 194, 255, 0.1);
+      }
+      .form-group textarea {
+        resize: vertical;
+        min-height: 100px;
+      }
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
 
-const redLight2 = new THREE.PointLight(0xe61a1a, 2, 12);
-redLight2.position.set(3, 1, -3);
-scene.add(redLight2);
+      /* ============================================================
+   FOOTER
+   ============================================================ */
+      footer {
+        background: var(--black);
+        border-top: 1px solid var(--glass-border);
+        padding: 60px 5% 32px;
+        position: relative;
+      }
+      footer::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--neon),
+          transparent
+        );
+        opacity: 0.3;
+      }
+      .footer-inner {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 48px;
+        margin-bottom: 48px;
+      }
+      .footer-brand {
+      }
+      .footer-logo {
+        font-family: var(--font-display);
+        font-size: 2rem;
+        letter-spacing: 2px;
+        background: linear-gradient(135deg, var(--white), var(--neon));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 16px;
+      }
+      .footer-tagline {
+        font-size: 0.9rem;
+        line-height: 1.7;
+        color: var(--gray);
+        max-width: 280px;
+        margin-bottom: 24px;
+      }
+      .footer-socials {
+        display: flex;
+        gap: 10px;
+      }
+      .social-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--gray);
+        transition: all 0.3s;
+        font-size: 0.9rem;
+      }
+      .social-btn:hover {
+        background: linear-gradient(135deg, var(--blue), var(--neon));
+        border-color: transparent;
+        color: var(--white);
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0, 194, 255, 0.3);
+      }
+      .footer-col h4 {
+        font-family: var(--font-cond);
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--white);
+        margin-bottom: 20px;
+      }
+      .footer-col ul {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .footer-col ul a {
+        font-size: 0.9rem;
+        color: var(--gray);
+        transition:
+          color 0.3s,
+          padding-left 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .footer-col ul a::before {
+        content: "";
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--neon);
+        opacity: 0;
+        transition: opacity 0.3s;
+        flex-shrink: 0;
+      }
+      .footer-col ul a:hover {
+        color: var(--white);
+        padding-left: 4px;
+      }
+      .footer-col ul a:hover::before {
+        opacity: 1;
+      }
+      .footer-hours {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .footer-hours .hour-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.85rem;
+        color: var(--gray);
+        padding: 6px 0;
+        border-bottom: 1px solid var(--glass-border);
+      }
+      .footer-hours .hour-row strong {
+        color: var(--white);
+      }
+      .footer-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 32px;
+        border-top: 1px solid var(--glass-border);
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .footer-copy {
+        font-size: 0.8rem;
+        color: var(--gray);
+      }
+      .footer-phrase {
+        font-family: var(--font-cond);
+        font-size: 0.9rem;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        background: linear-gradient(135deg, var(--neon), var(--blue-light));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
 
-const whiteRim = new THREE.PointLight(0xffffff, 1.5, 10);
-whiteRim.position.set(0, 5, -4);
-scene.add(whiteRim);
+      /* ============================================================
+   FLOATING BUTTONS
+   ============================================================ */
+      .fab-container {
+        position: fixed;
+        bottom: 32px;
+        right: 32px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        z-index: 500;
+        align-items: flex-end;
+      }
+      .fab-whatsapp {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #25d366;
+        color: var(--white);
+        padding: 14px 20px;
+        border-radius: 50px;
+        font-family: var(--font-cond);
+        font-size: 0.9rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        box-shadow: 0 8px 32px rgba(37, 211, 102, 0.4);
+        transition: all 0.3s;
+        white-space: nowrap;
+      }
+      .fab-whatsapp:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 40px rgba(37, 211, 102, 0.5);
+      }
+      .fab-whatsapp i {
+        font-size: 1.2rem;
+      }
+      .fab-top {
+        width: 44px;
+        height: 44px;
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+        transition: all 0.3s;
+        backdrop-filter: blur(10px);
+        opacity: 0;
+        pointer-events: none;
+        font-size: 0.85rem;
+      }
+      .fab-top.show {
+        opacity: 1;
+        pointer-events: all;
+      }
+      .fab-top:hover {
+        background: linear-gradient(135deg, var(--blue), var(--neon));
+        border-color: transparent;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 24px rgba(0, 194, 255, 0.3);
+      }
 
-const fillLight = new THREE.PointLight(0x331111, 1, 10);
-fillLight.position.set(-4, 0, 0);
-scene.add(fillLight);
+      /* ============================================================
+   DIVIDER
+   ============================================================ */
+      .neon-divider {
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(0, 194, 255, 0.3),
+          transparent
+        );
+      }
 
-// ===================== MATERIALS =====================
-const bottleRedMat = new THREE.MeshPhysicalMaterial({
-  color: 0xcc1a1a,
-  metalness: 0.3,
-  roughness: 0.15,
-  clearcoat: 1.0,
-  clearcoatRoughness: 0.05,
-  reflectivity: 0.9,
-  envMapIntensity: 1.5,
-});
+      /* ============================================================
+   RESPONSIVE
+   ============================================================ */
+      @media (max-width: 1024px) {
+        .footer-inner {
+          grid-template-columns: 1fr 1fr;
+          gap: 32px;
+        }
+      }
+      @media (max-width: 900px) {
+        .hero-visual {
+          display: none;
+        }
+        .hero-content {
+          max-width: 100%;
+        }
+        .sobre-inner {
+          grid-template-columns: 1fr;
+          gap: 48px;
+        }
+        .sobre-img-main {
+          aspect-ratio: 16/9;
+        }
+        .sobre-img-accent {
+          width: 40%;
+          bottom: -16px;
+          right: -12px;
+        }
+        .horarios-inner {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+        .contato-inner {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+        .footer-inner {
+          grid-template-columns: 1fr 1fr;
+          gap: 32px;
+        }
+        .nav-links {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+      }
+      @media (max-width: 600px) {
+        section {
+          padding: 72px 5%;
+        }
+        .hero {
+          padding: 0 5%;
+        }
+        .hero-title {
+          font-size: clamp(3rem, 14vw, 5rem);
+        }
+        .ig-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .footer-inner {
+          grid-template-columns: 1fr;
+        }
+        .footer-col:nth-child(n + 3) {
+          display: none;
+        }
+        .footer-bottom {
+          flex-direction: column;
+          text-align: center;
+        }
+        .fab-container {
+          bottom: 20px;
+          right: 20px;
+        }
+        .fab-whatsapp span {
+          display: none;
+        }
+        .fab-whatsapp {
+          padding: 14px;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+        .stats-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .contact-form {
+          padding: 28px 20px;
+        }
+      }
 
-const bottleDarkMat = new THREE.MeshPhysicalMaterial({
-  color: 0x1a0505,
-  metalness: 0.4,
-  roughness: 0.1,
-  clearcoat: 1.0,
-  clearcoatRoughness: 0.05,
-});
+      /* ============================================================
+   ANIMATIONS
+   ============================================================ */
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-12px);
+        }
+      }
+      @keyframes shimmer {
+        0% {
+          background-position: -200% center;
+        }
+        100% {
+          background-position: 200% center;
+        }
+      }
+      @keyframes rotateGlow {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
 
-const capMat = new THREE.MeshPhysicalMaterial({
-  color: 0xdd2222,
-  metalness: 0.7,
-  roughness: 0.2,
-});
+      /* Number counter animation */
+      .count-num {
+        display: inline-block;
+        transition: all 0.5s;
+      }
 
-const labelWhiteMat = new THREE.MeshStandardMaterial({
-  color: 0xffffff,
-  emissive: 0xffffff,
-  emissiveIntensity: 0.1,
-  metalness: 0.1,
-  roughness: 0.3,
-});
+      /* Noise texture overlay */
+      .noise-overlay {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 9998;
+        opacity: 0.025;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        background-size: 128px;
+      }
 
-const glowMat = new THREE.MeshBasicMaterial({
-  color: 0xe61a1a,
-  transparent: true,
-  opacity: 0.7,
-});
+      /* AOS custom */
+      [data-aos] {
+        transition-duration: 700ms !important;
+      }
 
-// ===================== BUILD COCA-COLA BOTTLE =====================
-const bottleGroup = new THREE.Group();
+      /* Highlight color on selection */
+      ::selection {
+        background: rgba(0, 194, 255, 0.3);
+        color: var(--white);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Noise texture -->
+    <div class="noise-overlay"></div>
 
-// Bottle body using LatheGeometry for realistic shape
-const bottleProfile = [];
-const segments = 40;
-// Base
-bottleProfile.push(new THREE.Vector2(0, 0));
-bottleProfile.push(new THREE.Vector2(0.9, 0));
-bottleProfile.push(new THREE.Vector2(0.95, 0.05));
-bottleProfile.push(new THREE.Vector2(0.95, 0.2));
-// Lower body curve
-bottleProfile.push(new THREE.Vector2(1.0, 0.5));
-bottleProfile.push(new THREE.Vector2(1.05, 1.0));
-bottleProfile.push(new THREE.Vector2(1.08, 1.5));
-// Widest point
-bottleProfile.push(new THREE.Vector2(1.1, 2.0));
-bottleProfile.push(new THREE.Vector2(1.08, 2.5));
-// Contour (Coca-Cola signature curve)
-bottleProfile.push(new THREE.Vector2(0.95, 3.0));
-bottleProfile.push(new THREE.Vector2(0.85, 3.3));
-bottleProfile.push(new THREE.Vector2(0.82, 3.5));
-// Waist
-bottleProfile.push(new THREE.Vector2(0.80, 3.8));
-bottleProfile.push(new THREE.Vector2(0.82, 4.0));
-bottleProfile.push(new THREE.Vector2(0.88, 4.3));
-// Upper body
-bottleProfile.push(new THREE.Vector2(0.92, 4.5));
-bottleProfile.push(new THREE.Vector2(0.88, 4.8));
-bottleProfile.push(new THREE.Vector2(0.78, 5.0));
-// Shoulder
-bottleProfile.push(new THREE.Vector2(0.60, 5.3));
-bottleProfile.push(new THREE.Vector2(0.45, 5.5));
-// Neck
-bottleProfile.push(new THREE.Vector2(0.35, 5.7));
-bottleProfile.push(new THREE.Vector2(0.32, 6.0));
-bottleProfile.push(new THREE.Vector2(0.30, 6.3));
-bottleProfile.push(new THREE.Vector2(0.30, 6.5));
-// Lip
-bottleProfile.push(new THREE.Vector2(0.35, 6.55));
-bottleProfile.push(new THREE.Vector2(0.35, 6.65));
-bottleProfile.push(new THREE.Vector2(0.30, 6.7));
-bottleProfile.push(new THREE.Vector2(0, 6.7));
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
 
-const bottleGeo = new THREE.LatheGeometry(bottleProfile, 64);
-const bottle = new THREE.Mesh(bottleGeo, bottleRedMat);
-bottle.castShadow = true;
-bottle.receiveShadow = true;
-bottleGroup.add(bottle);
+    <!-- ============================================================
+     LOADING SCREEN
+     ============================================================ -->
+    <div id="loader">
+      <div class="loader-logo">MONSTROS</div>
+      <div class="loader-sub">Academia · Saquarema</div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
 
-// Dark liquid inside (slightly smaller)
-const liquidProfile = bottleProfile.map((v, i) => {
-  if (i === 0 || i >= bottleProfile.length - 5) return v.clone();
-  return new THREE.Vector2(v.x * 0.92, v.y);
-});
-const liquidGeo = new THREE.LatheGeometry(liquidProfile.slice(0, liquidProfile.length - 5), 64);
-const liquid = new THREE.Mesh(liquidGeo, bottleDarkMat);
-bottleGroup.add(liquid);
+    <!-- ============================================================
+     NAVBAR
+     ============================================================ -->
+    <nav id="navbar">
+      <a href="#" class="nav-logo">MONSTROS<span>.</span></a>
+      <div class="nav-links">
+        <a href="#sobre">Sobre</a>
+        <a href="#modalidades">Modalidades</a>
+        <a href="#diferenciais">Diferenciais</a>
+        <a href="#horarios">Horários</a>
+        <a href="#depoimentos">Avaliações</a>
+        <a href="#contato" class="nav-cta">Aula Grátis</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
 
-// Bottle cap
-const capGeo = new THREE.CylinderGeometry(0.36, 0.36, 0.25, 32);
-const cap = new THREE.Mesh(capGeo, capMat);
-cap.position.y = 6.82;
-bottleGroup.add(cap);
+    <!-- Mobile Nav -->
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#sobre" class="mob-link">Sobre</a>
+      <a href="#modalidades" class="mob-link">Modalidades</a>
+      <a href="#diferenciais" class="mob-link">Diferenciais</a>
+      <a href="#horarios" class="mob-link">Horários</a>
+      <a href="#depoimentos" class="mob-link">Avaliações</a>
+      <a href="#contato" class="mob-link">Contato</a>
+    </div>
 
-// Label band (white stripe around middle)
-const labelGeo = new THREE.CylinderGeometry(1.12, 0.97, 1.2, 64, 1, true);
-const label = new THREE.Mesh(labelGeo, labelWhiteMat);
-label.position.y = 2.8;
-bottleGroup.add(label);
+    <!-- ============================================================
+     HERO
+     ============================================================ -->
+    <section class="hero" id="home">
+      <div class="hero-bg"></div>
+      <div class="hero-grid"></div>
+      <div class="hero-glow glow-blue"></div>
+      <div class="hero-glow glow-red"></div>
 
-// "Coca-Cola" text on label
+      <div class="hero-visual">
+        <div class="hero-visual-inner">
+          <!-- Animated background visual -->
+          <svg
+            width="100%"
+            height="100%"
+            viewBox="0 0 600 800"
+            xmlns="http://www.w3.org/2000/svg"
+            style="position: absolute; inset: 0; opacity: 0.15"
+          >
+            <defs>
+              <linearGradient id="hg1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0057ff" stop-opacity=".8" />
+                <stop offset="100%" stop-color="#00c2ff" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <circle cx="300" cy="400" r="250" fill="url(#hg1)" opacity=".6" />
+            <circle
+              cx="300"
+              cy="400"
+              r="200"
+              fill="none"
+              stroke="#00c2ff"
+              stroke-width="1"
+              opacity=".2"
+            />
+            <circle
+              cx="300"
+              cy="400"
+              r="150"
+              fill="none"
+              stroke="#0057ff"
+              stroke-width="1"
+              opacity=".15"
+            />
+            <circle
+              cx="300"
+              cy="400"
+              r="100"
+              fill="none"
+              stroke="#00c2ff"
+              stroke-width=".5"
+              opacity=".2"
+            />
+          </svg>
+          <!-- Central figure silhouette -->
+          <svg
+            viewBox="0 0 400 700"
+            style="
+              position: absolute;
+              bottom: 0;
+              left: 50%;
+              transform: translateX(-50%);
+              height: 85%;
+              opacity: 0.5;
+            "
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <linearGradient id="fig1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#00c2ff" stop-opacity=".9" />
+                <stop offset="100%" stop-color="#0057ff" stop-opacity=".1" />
+              </linearGradient>
+            </defs>
+            <!-- Stylized athletic silhouette -->
+            <ellipse cx="200" cy="100" rx="55" ry="60" fill="url(#fig1)" />
+            <rect
+              x="150"
+              y="155"
+              width="100"
+              height="180"
+              rx="20"
+              fill="url(#fig1)"
+            />
+            <rect
+              x="90"
+              y="165"
+              width="55"
+              height="140"
+              rx="20"
+              fill="url(#fig1)"
+            />
+            <rect
+              x="255"
+              y="165"
+              width="55"
+              height="140"
+              rx="20"
+              fill="url(#fig1)"
+            />
+            <rect
+              x="155"
+              y="330"
+              width="45"
+              height="200"
+              rx="18"
+              fill="url(#fig1)"
+            />
+            <rect
+              x="200"
+              y="330"
+              width="45"
+              height="200"
+              rx="18"
+              fill="url(#fig1)"
+            />
+          </svg>
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-badge" data-aos="fade-down" data-aos-delay="200">
+          <i class="fas fa-bolt"></i>
+          O maior centro de treinamento de Saquarema
+        </div>
+
+        <h1 class="hero-title">
+          <span class="line1" data-aos="fade-right" data-aos-delay="300"
+            >Quem é</span
+          >
+          <span class="line2" data-aos="fade-right" data-aos-delay="400"
+            >Monstro</span
+          >
+          <span class="line3" data-aos="fade-right" data-aos-delay="500"
+            >Não para.</span
+          >
+        </h1>
+
+        <p class="hero-sub" data-aos="fade-up" data-aos-delay="600">
+          Treine quando quiser, do seu jeito.<br />
+          <strong>Sua transformação começa aqui.</strong>
+        </p>
+
+        <div class="hero-ctas" data-aos="fade-up" data-aos-delay="700">
+          <a href="#contato" class="btn-primary">
+            <span>Agendar Aula Experimental</span>
+            <i class="fas fa-arrow-right"></i>
+          </a>
+          <a
+            href="https://wa.me/5522997929646"
+            target="_blank"
+            class="btn-secondary"
+          >
+            <i class="fab fa-whatsapp"></i>
+            Começar Agora
+          </a>
+        </div>
+
+        <div class="hero-stats" data-aos="fade-up" data-aos-delay="800">
+          <div class="hero-stat">
+            <div class="hero-stat-icon"><i class="fas fa-star"></i></div>
+            <div class="hero-stat-text">
+              4,9 ★ Google
+              <small>+151 avaliações</small>
+            </div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-icon"><i class="fas fa-users"></i></div>
+            <div class="hero-stat-text">
+              +8.600 seguidores
+              <small>no Instagram</small>
+            </div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-icon"><i class="fas fa-dumbbell"></i></div>
+            <div class="hero-stat-text">
+              Diversas modalidades
+              <small>para todos os perfis</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-indicator">
+        <div class="scroll-dot"></div>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <div class="neon-divider"></div>
+
+    <!-- ============================================================
+     SOBRE
+     ============================================================ -->
+    <section class="sobre" id="sobre">
+      <div class="sobre-inner">
+        <div class="sobre-visual" data-aos="fade-right">
+          <div class="sobre-badge-float">4.9<small>Google ★</small></div>
+          <!-- Main image placeholder with design -->
+          <div
+            class="sobre-img-main"
+            style="
+              background: linear-gradient(
+                135deg,
+                #0b0d14 0%,
+                #111420 50%,
+                #161924 100%
+              );
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              flex-direction: column;
+              gap: 16px;
+            "
+          >
+            <svg
+              width="120"
+              height="120"
+              viewBox="0 0 120 120"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle
+                cx="60"
+                cy="60"
+                r="58"
+                stroke="rgba(0,194,255,.15)"
+                stroke-width="1"
+              />
+              <circle
+                cx="60"
+                cy="60"
+                r="42"
+                stroke="rgba(0,87,255,.2)"
+                stroke-width="1"
+              />
+              <!-- Dumbbell icon -->
+              <rect
+                x="25"
+                y="55"
+                width="70"
+                height="10"
+                rx="5"
+                fill="rgba(0,194,255,.3)"
+              />
+              <rect
+                x="20"
+                y="45"
+                width="15"
+                height="30"
+                rx="6"
+                fill="rgba(0,194,255,.4)"
+              />
+              <rect
+                x="85"
+                y="45"
+                width="15"
+                height="30"
+                rx="6"
+                fill="rgba(0,194,255,.4)"
+              />
+              <rect
+                x="10"
+                y="50"
+                width="12"
+                height="20"
+                rx="4"
+                fill="rgba(0,87,255,.5)"
+              />
+              <rect
+                x="98"
+                y="50"
+                width="12"
+                height="20"
+                rx="4"
+                fill="rgba(0,87,255,.5)"
+              />
+            </svg>
+            <span
+              style="
+                font-family: var(--font-display);
+                font-size: 1.2rem;
+                letter-spacing: 3px;
+                color: rgba(255, 255, 255, 0.2);
+              "
+              >ACADEMIA DOS MONSTROS</span
+            >
+          </div>
+          <!-- Accent image -->
+          <div
+            class="sobre-img-accent"
+            style="
+              background: linear-gradient(135deg, #0a1628 0%, #0d2040 100%);
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              flex-direction: column;
+              gap: 8px;
+            "
+          >
+            <i
+              class="fas fa-fire"
+              style="font-size: 2rem; color: rgba(0, 194, 255, 0.5)"
+            ></i>
+            <span
+              style="
+                font-family: var(--font-display);
+                font-size: 1rem;
+                letter-spacing: 2px;
+                color: rgba(255, 255, 255, 0.3);
+              "
+              >TREINO DE ÉLITE</span
+            >
+          </div>
+        </div>
+
+        <div class="sobre-text" data-aos="fade-left">
+          <div class="section-label">Nossa história</div>
+          <h2 class="section-title">Mais que uma<br /><span>academia</span></h2>
+          <p class="sobre-desc">
+            A <strong>Academia dos Monstros</strong> nasceu do desejo de criar
+            um espaço onde evolução, motivação e comunidade caminham juntos.
+            Localizada em Saquarema, somos referência regional em treinamento de
+            qualidade.
+          </p>
+          <p class="sobre-desc">
+            Com um <strong>espaço amplo e moderno</strong>, grande variedade de
+            equipamentos e uma equipe de profissionais especializados e
+            atenciosos, garantimos que cada aluno tenha a melhor experiência
+            possível — seja no primeiro treino ou no milésimo.
+          </p>
+          <p class="sobre-desc">
+            Nosso ambiente acolhedor e motivador faz da academia um lugar onde
+            você não vê a hora de voltar. Aqui, cada membro faz parte de uma
+            comunidade que se apoia e evolui junto.
+          </p>
+
+          <div class="stats-grid" data-aos="fade-up" data-aos-delay="200">
+            <div class="stat-item">
+              <div class="stat-num">+8.6K</div>
+              <div class="stat-label">Seguidores</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">+151</div>
+              <div class="stat-label">Avaliações</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">+20</div>
+              <div class="stat-label">Profissionais</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">7+</div>
+              <div class="stat-label">Modalidades</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="neon-divider"></div>
+
+    <!-- ============================================================
+     MODALIDADES
+     ============================================================ -->
+    <section class="modalidades" id="modalidades">
+      <div class="section-header">
+        <div class="section-label" data-aos="fade-down">
+          Treine com propósito
+        </div>
+        <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">
+          Nossas <span>Modalidades</span>
+        </h2>
+        <p class="section-desc" data-aos="fade-up" data-aos-delay="200">
+          Diversas opções para você encontrar o treino que desperta o monstro
+          dentro de você.
+        </p>
+      </div>
+
+      <div class="modal-grid">
+        <div class="modal-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="modal-num">01</div>
+          <div class="modal-icon"><i class="fas fa-dumbbell"></i></div>
+          <div class="modal-name">Musculação</div>
+          <p class="modal-desc">
+            Hipertrofia, emagrecimento ou definição muscular. Equipamentos de
+            última geração e acompanhamento profissional.
+          </p>
+          <a href="#contato" class="modal-btn"
+            >Saiba Mais <i class="fas fa-arrow-right"></i
+          ></a>
+        </div>
+        <div class="modal-card" data-aos="fade-up" data-aos-delay="80">
+          <div class="modal-num">02</div>
+          <div class="modal-icon"><i class="fas fa-bolt"></i></div>
+          <div class="modal-name">Circuito Funcional</div>
+          <p class="modal-desc">
+            Treino de alta intensidade que combina força e condicionamento.
+            Resultados rápidos e eficientes.
+          </p>
+          <a href="#contato" class="modal-btn"
+            >Saiba Mais <i class="fas fa-arrow-right"></i
+          ></a>
+        </div>
+        <div class="modal-card" data-aos="fade-up" data-aos-delay="160">
+          <div class="modal-num">03</div>
+          <div class="modal-icon"><i class="fas fa-circle-up"></i></div>
+          <div class="modal-name">Jump</div>
+          <p class="modal-desc">
+            Treino aeróbico na mini-cama elástica. Divertido, eficaz e de baixo
+            impacto para suas articulações.
+          </p>
+          <a href="#contato" class="modal-btn"
+            >Saiba Mais <i class="fas fa-arrow-right"></i
+          ></a>
+        </div>
+        <div class="modal-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="modal-num">04</div>
+          <div class="modal-icon"><i class="fas fa-music"></i></div>
+          <div class="modal-name">Dança</div>
+          <p class="modal-desc">
+            Queime calorias se divertindo. Aulas animadas que trabalham
+            coordenação, ritmo e condicionamento.
+          </p>
+          <a href="#contato" class="modal-btn"
+            >Saiba Mais <i class="fas fa-arrow-right"></i
+          ></a>
+        </div>
+        <div class="modal-card" data-aos="fade-up" data-aos-delay="80">
+          <div class="modal-num">05</div>
+          <div class="modal-icon"><i class="fas fa-stairs"></i></div>
+          <div class="modal-name">Step</div>
+          <p class="modal-desc">
+            Aula coreografada com plataforma. Excelente para cardio, tônus
+            muscular e coordenação motora.
+          </p>
+          <a href="#contato" class="modal-btn"
+            >Saiba Mais <i class="fas fa-arrow-right"></i
+          ></a>
+        </div>
+        <div class="modal-card" data-aos="fade-up" data-aos-delay="160">
+          <div class="modal-num">06</div>
+          <div class="modal-icon"><i class="fas fa-person-running"></i></div>
+          <div class="modal-name">GAP</div>
+          <p class="modal-desc">
+            Glúteos, Abdômen e Pernas. Aula focada nas regiões mais trabalhadas
+            para definição e tônus.
+          </p>
+          <a href="#contato" class="modal-btn"
+            >Saiba Mais <i class="fas fa-arrow-right"></i
+          ></a>
+        </div>
+        <div
+          class="modal-card"
+          data-aos="fade-up"
+          data-aos-delay="80"
+          style="grid-column: 2"
+        >
+          <div class="modal-num">07</div>
+          <div class="modal-icon"><i class="fas fa-spa"></i></div>
+          <div class="modal-name">Alongamento</div>
+          <p class="modal-desc">
+            Flexibilidade, recuperação muscular e bem-estar. Essencial para um
+            treino completo e saudável.
+          </p>
+          <a href="#contato" class="modal-btn"
+            >Saiba Mais <i class="fas fa-arrow-right"></i
+          ></a>
+        </div>
+      </div>
+    </section>
+
+    <div class="neon-divider"></div>
+
+    <!-- ============================================================
+     DIFERENCIAIS
+     ============================================================ -->
+    <section class="diferenciais" id="diferenciais">
+      <div class="section-header">
+        <div class="section-label" data-aos="fade-down">
+          Por que nos escolher
+        </div>
+        <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">
+          Nossos <span>Diferenciais</span>
+        </h2>
+        <p class="section-desc" data-aos="fade-up" data-aos-delay="200">
+          Cada detalhe foi pensado para que você tenha a melhor experiência de
+          treino.
+        </p>
+      </div>
+
+      <div class="dif-grid">
+        <div class="dif-item" data-aos="fade-up" data-aos-delay="0">
+          <div class="dif-icon-wrap"><i class="fas fa-dumbbell"></i></div>
+          <div class="dif-title">Equipamentos Modernos</div>
+          <p class="dif-desc">
+            Grande variedade de aparelhos de última geração para todos os grupos
+            musculares e objetivos.
+          </p>
+        </div>
+        <div class="dif-item" data-aos="fade-up" data-aos-delay="60">
+          <div class="dif-icon-wrap"><i class="fas fa-snowflake"></i></div>
+          <div class="dif-title">Ambiente Climatizado</div>
+          <p class="dif-desc">
+            Temperatura ideal para o seu treino o ano todo. Conforto que faz
+            diferença na performance.
+          </p>
+        </div>
+        <div class="dif-item" data-aos="fade-up" data-aos-delay="120">
+          <div class="dif-icon-wrap"><i class="fas fa-user-graduate"></i></div>
+          <div class="dif-title">Instrutores Atentos</div>
+          <p class="dif-desc">
+            Profissionais especializados e sempre presentes para orientar,
+            corrigir e motivar você.
+          </p>
+        </div>
+        <div class="dif-item" data-aos="fade-up" data-aos-delay="0">
+          <div class="dif-icon-wrap"><i class="fas fa-chart-line"></i></div>
+          <div class="dif-title">Acompanhamento Personalizado</div>
+          <p class="dif-desc">
+            Avaliação física e planejamento de treino adaptado aos seus
+            objetivos e evolução.
+          </p>
+        </div>
+        <div class="dif-item" data-aos="fade-up" data-aos-delay="60">
+          <div class="dif-icon-wrap"><i class="fas fa-clock"></i></div>
+          <div class="dif-title">Horários Flexíveis</div>
+          <p class="dif-desc">
+            Turnos de manhã e noite para que o treino encaixe perfeitamente na
+            sua rotina.
+          </p>
+        </div>
+        <div class="dif-item" data-aos="fade-up" data-aos-delay="120">
+          <div class="dif-icon-wrap">
+            <i class="fas fa-fire-flame-curved"></i>
+          </div>
+          <div class="dif-title">Ambiente Motivador</div>
+          <p class="dif-desc">
+            Uma comunidade que se apoia. Aqui você não treina sozinho — você faz
+            parte dos Monstros.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="neon-divider"></div>
+
+    <!-- ============================================================
+     HORÁRIOS
+     ============================================================ -->
+    <section class="horarios" id="horarios">
+      <div class="horarios-inner">
+        <div class="horarios-text" data-aos="fade-right">
+          <div class="section-label">Flexibilidade total</div>
+          <h2 class="section-title">Nossos <span>Horários</span></h2>
+          <p class="section-desc" style="margin-left: 0; text-align: left">
+            Sabemos que sua rotina é intensa. Por isso, oferecemos turnos que se
+            adaptam ao seu dia — de manhã cedo ou à noite, o treino é seu.
+          </p>
+          <div
+            class="horarios-highlight"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
+            <i class="fas fa-info-circle"></i>
+            Treine no horário que melhor encaixa na sua rotina. Sua evolução não
+            espera.
+          </div>
+          <div style="margin-top: 32px" data-aos="fade-up" data-aos-delay="300">
+            <a href="#contato" class="btn-primary" style="display: inline-flex">
+              <span>Agendar Aula Experimental</span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="horarios-grid" data-aos="fade-left">
+          <div class="horario-block">
+            <div class="horario-period">
+              <i class="fas fa-sun"></i> Turno da Manhã
+            </div>
+            <div class="horario-times">
+              <div class="time-pill">06:00</div>
+              <div class="time-pill">07:00</div>
+              <div class="time-pill">08:00</div>
+            </div>
+          </div>
+          <div class="horario-block">
+            <div class="horario-period">
+              <i class="fas fa-moon"></i> Turno da Noite
+            </div>
+            <div class="horario-times">
+              <div class="time-pill">17:00</div>
+              <div class="time-pill">18:00</div>
+              <div class="time-pill">20:00</div>
+            </div>
+          </div>
+          <div
+            class="horario-block"
+            style="
+              background: linear-gradient(
+                135deg,
+                rgba(0, 87, 255, 0.1),
+                rgba(0, 194, 255, 0.05)
+              );
+            "
+          >
+            <div class="horario-period" style="color: var(--white)">
+              <i class="fas fa-calendar-check"></i> Funcionamento
+            </div>
+            <div style="display: flex; gap: 16px; flex-wrap: wrap">
+              <div>
+                <div
+                  style="
+                    font-family: var(--font-cond);
+                    font-size: 0.75rem;
+                    letter-spacing: 2px;
+                    color: var(--gray);
+                    text-transform: uppercase;
+                    margin-bottom: 4px;
+                  "
+                >
+                  Segunda – Sexta
+                </div>
+                <div
+                  style="
+                    font-family: var(--font-display);
+                    font-size: 1.4rem;
+                    letter-spacing: 1px;
+                  "
+                >
+                  06:00 – 22:00
+                </div>
+              </div>
+              <div>
+                <div
+                  style="
+                    font-family: var(--font-cond);
+                    font-size: 0.75rem;
+                    letter-spacing: 2px;
+                    color: var(--gray);
+                    text-transform: uppercase;
+                    margin-bottom: 4px;
+                  "
+                >
+                  Sábado
+                </div>
+                <div
+                  style="
+                    font-family: var(--font-display);
+                    font-size: 1.4rem;
+                    letter-spacing: 1px;
+                  "
+                >
+                  08:00 – 14:00
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="neon-divider"></div>
+
+    <!-- ============================================================
+     DEPOIMENTOS
+     ============================================================ -->
+    <section class="depoimentos" id="depoimentos">
+      <div class="section-header">
+        <div class="section-label" data-aos="fade-down">
+          Comunidade Monstros
+        </div>
+        <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">
+          O que dizem <span>nossos alunos</span>
+        </h2>
+
+        <div class="dep-google" data-aos="fade-up" data-aos-delay="200">
+          <div>
+            <div class="dep-google-score">4,9</div>
+            <div class="dep-google-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i>
+              <i class="fas fa-star"></i><i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+          </div>
+          <div class="dep-google-meta">
+            Avaliação no Google
+            <small>+151 avaliações verificadas</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="swiper mySwiper" data-aos="fade-up">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <div class="dep-card">
+              <span class="dep-quote">"</span>
+              <div class="dep-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <p class="dep-text">
+                Um lugar acolhedor, profissionais competentes e totalmente
+                focados no bem-estar dos alunos. Recomendo demais para quem
+                busca qualidade e resultado!
+              </p>
+              <div class="dep-author">
+                <div class="dep-avatar">A</div>
+                <div class="dep-info">
+                  <strong>Ana Clara M.</strong>
+                  <small>Aluna há 1 ano · ⭐ Google</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="dep-card">
+              <span class="dep-quote">"</span>
+              <div class="dep-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <p class="dep-text">
+                Grande variedade de equipamentos e uma equipe sensacional. Os
+                professores são atenciosos e sempre prontos para ajudar a
+                evoluir. Melhor academia de Saquarema!
+              </p>
+              <div class="dep-author">
+                <div class="dep-avatar">R</div>
+                <div class="dep-info">
+                  <strong>Rafael S.</strong>
+                  <small>Aluno há 2 anos · ⭐ Google</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="dep-card">
+              <span class="dep-quote">"</span>
+              <div class="dep-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <p class="dep-text">
+                Instrutores super prestativos e ambiente excelente. Me sinto em
+                casa toda vez que venho treinar. A estrutura é incrível e o
+                ambiente é muito motivador!
+              </p>
+              <div class="dep-author">
+                <div class="dep-avatar">J</div>
+                <div class="dep-info">
+                  <strong>Juliana F.</strong>
+                  <small>Aluna há 8 meses · ⭐ Google</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="dep-card">
+              <span class="dep-quote">"</span>
+              <div class="dep-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <p class="dep-text">
+                Melhor investimento que fiz! Em poucos meses já vi resultados
+                incríveis. A equipe motiva demais e o espaço é muito bem
+                estruturado. Academia top demais!
+              </p>
+              <div class="dep-author">
+                <div class="dep-avatar">M</div>
+                <div class="dep-info">
+                  <strong>Marcos V.</strong>
+                  <small>Aluno há 6 meses · ⭐ Google</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="dep-card">
+              <span class="dep-quote">"</span>
+              <div class="dep-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <p class="dep-text">
+                Fui super bem recebida logo de início. A academia tem tudo que
+                preciso, desde musculação até as aulas de dança e funcional.
+                Recomendo para todos!
+              </p>
+              <div class="dep-author">
+                <div class="dep-avatar">P</div>
+                <div class="dep-info">
+                  <strong>Patrícia L.</strong>
+                  <small>Aluna há 1 ano · ⭐ Google</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </section>
+
+    <div class="neon-divider"></div>
+
+    <!-- ============================================================
+     INSTAGRAM
+     ============================================================ -->
+    <section class="instagram" id="instagram">
+      <div class="section-header">
+        <div class="section-label" data-aos="fade-down">Redes Sociais</div>
+        <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">
+          Siga-nos no <span>Instagram</span>
+        </h2>
+        <p class="section-desc" data-aos="fade-up" data-aos-delay="200">
+          Acompanhe treinos, novidades e a comunidade Monstros no nosso perfil.
+        </p>
+      </div>
+
+      <div class="ig-grid" data-aos="fade-up" data-aos-delay="200">
+        <!-- IG Item 1 -->
+        <div class="ig-item">
+          <div class="ig-item-inner ig-ph-1">
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+                padding: 16px;
+              "
+            >
+              <i
+                class="fas fa-dumbbell"
+                style="font-size: 2rem; color: rgba(0, 194, 255, 0.4)"
+              ></i>
+              <span
+                style="
+                  font-family: var(--font-display);
+                  font-size: 0.7rem;
+                  letter-spacing: 2px;
+                  color: rgba(255, 255, 255, 0.2);
+                "
+                >MUSCULAÇÃO</span
+              >
+            </div>
+            <div class="ig-overlay"><i class="fab fa-instagram"></i></div>
+          </div>
+        </div>
+        <!-- IG Item 2 -->
+        <div class="ig-item">
+          <div class="ig-item-inner ig-ph-2">
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+                padding: 16px;
+              "
+            >
+              <i
+                class="fas fa-fire"
+                style="font-size: 2rem; color: rgba(0, 194, 255, 0.4)"
+              ></i>
+              <span
+                style="
+                  font-family: var(--font-display);
+                  font-size: 0.7rem;
+                  letter-spacing: 2px;
+                  color: rgba(255, 255, 255, 0.2);
+                "
+                >FUNCIONAL</span
+              >
+            </div>
+            <div class="ig-overlay"><i class="fab fa-instagram"></i></div>
+          </div>
+        </div>
+        <!-- IG Item 3 -->
+        <div class="ig-item">
+          <div class="ig-item-inner ig-ph-3">
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+                padding: 16px;
+              "
+            >
+              <i
+                class="fas fa-music"
+                style="font-size: 2rem; color: rgba(255, 26, 46, 0.3)"
+              ></i>
+              <span
+                style="
+                  font-family: var(--font-display);
+                  font-size: 0.7rem;
+                  letter-spacing: 2px;
+                  color: rgba(255, 255, 255, 0.2);
+                "
+                >DANÇA</span
+              >
+            </div>
+            <div class="ig-overlay"><i class="fab fa-instagram"></i></div>
+          </div>
+        </div>
+        <!-- IG Item 4 -->
+        <div class="ig-item">
+          <div class="ig-item-inner ig-ph-2">
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+                padding: 16px;
+              "
+            >
+              <i
+                class="fas fa-bolt"
+                style="font-size: 2rem; color: rgba(0, 194, 255, 0.4)"
+              ></i>
+              <span
+                style="
+                  font-family: var(--font-display);
+                  font-size: 0.7rem;
+                  letter-spacing: 2px;
+                  color: rgba(255, 255, 255, 0.2);
+                "
+                >CIRCUITO</span
+              >
+            </div>
+            <div class="ig-overlay"><i class="fab fa-instagram"></i></div>
+          </div>
+        </div>
+        <!-- IG Item 5 -->
+        <div class="ig-item">
+          <div class="ig-item-inner ig-ph-1">
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+                padding: 16px;
+              "
+            >
+              <i
+                class="fas fa-person-running"
+                style="font-size: 2rem; color: rgba(0, 194, 255, 0.4)"
+              ></i>
+              <span
+                style="
+                  font-family: var(--font-display);
+                  font-size: 0.7rem;
+                  letter-spacing: 2px;
+                  color: rgba(255, 255, 255, 0.2);
+                "
+                >GAP</span
+              >
+            </div>
+            <div class="ig-overlay"><i class="fab fa-instagram"></i></div>
+          </div>
+        </div>
+        <!-- IG Item 6 -->
+        <div class="ig-item">
+          <div class="ig-item-inner ig-ph-3">
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+                padding: 16px;
+              "
+            >
+              <i
+                class="fas fa-circle-up"
+                style="font-size: 2rem; color: rgba(255, 26, 46, 0.3)"
+              ></i>
+              <span
+                style="
+                  font-family: var(--font-display);
+                  font-size: 0.7rem;
+                  letter-spacing: 2px;
+                  color: rgba(255, 255, 255, 0.2);
+                "
+                >JUMP</span
+              >
+            </div>
+            <div class="ig-overlay"><i class="fab fa-instagram"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ig-follow-btn" data-aos="fade-up">
+        <a
+          href="https://www.instagram.com/cfdosmonstros/"
+          target="_blank"
+          class="btn-primary"
+          style="background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045)"
+        >
+          <i class="fab fa-instagram"></i>
+          <span>@cfdosmonstros — Seguir</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="neon-divider"></div>
+
+    <!-- ============================================================
+     CONTATO
+     ============================================================ -->
+    <section class="contato" id="contato">
+      <div class="contato-inner">
+        <div class="contato-info" data-aos="fade-right">
+          <div class="section-label">Fale conosco</div>
+          <h2 class="section-title">Venha ser um <span>Monstro</span></h2>
+          <p
+            class="section-desc"
+            style="margin-left: 0; text-align: left; margin-bottom: 0"
+          >
+            Agende sua aula experimental gratuita ou tire suas dúvidas. Nossa
+            equipe está pronta para te receber.
+          </p>
+
+          <div class="info-items">
+            <a
+              href="https://wa.me/5522997929646"
+              target="_blank"
+              class="info-item"
+            >
+              <div
+                class="info-item-icon"
+                style="background: linear-gradient(135deg, #25d366, #128c7e)"
+              >
+                <i class="fab fa-whatsapp"></i>
+              </div>
+              <div class="info-item-text">
+                <strong>WhatsApp</strong>
+                <span>(22) 99792-9646</span>
+              </div>
+            </a>
+            <div class="info-item">
+              <div class="info-item-icon">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <div class="info-item-text">
+                <strong>Endereço</strong>
+                <span
+                  >Rua José Martinelli, 31 – São Geraldo<br />Saquarema –
+                  RJ</span
+                >
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-item-icon"><i class="fas fa-phone"></i></div>
+              <div class="info-item-text">
+                <strong>Telefone</strong>
+                <span>(22) 99792-9646</span>
+              </div>
+            </div>
+            <a
+              href="https://www.instagram.com/cfdosmonstros/"
+              target="_blank"
+              class="info-item"
+            >
+              <div
+                class="info-item-icon"
+                style="background: linear-gradient(135deg, #833ab4, #fd1d1d)"
+              >
+                <i class="fab fa-instagram"></i>
+              </div>
+              <div class="info-item-text">
+                <strong>Instagram</strong>
+                <span>@cfdosmonstros</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="map-container" data-aos="fade-up" data-aos-delay="200">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3683.5!2d-42.5!3d-22.9!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjLCsDU0JzAwLjAiUyA0MsKwMzAnMDAuMCJX!5e0!3m2!1spt!2sbr!4v1000000000000!5m2!1spt!2sbr"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Localização Academia dos Monstros"
+            >
+            </iframe>
+          </div>
+          <div style="margin-top: 12px">
+            <a
+              href="https://www.google.com/maps/dir//Rua+Jos%C3%A9+Martinelli,+31+S%C3%A3o+Geraldo+Saquarema+RJ"
+              target="_blank"
+              class="btn-secondary"
+              style="display: inline-flex"
+            >
+              <i class="fas fa-route"></i> Como Chegar
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form" data-aos="fade-left">
+          <div class="form-title">Aula Experimental</div>
+          <p class="form-sub">
+            Preencha o formulário e entraremos em contato em breve.
+          </p>
+
+          <div
+            id="formSuccess"
+            style="
+              display: none;
+              background: rgba(0, 194, 255, 0.1);
+              border: 1px solid rgba(0, 194, 255, 0.3);
+              border-radius: 10px;
+              padding: 20px;
+              text-align: center;
+              margin-bottom: 20px;
+            "
+          >
+            <i
+              class="fas fa-check-circle"
+              style="
+                color: var(--neon);
+                font-size: 2rem;
+                margin-bottom: 8px;
+                display: block;
+              "
+            ></i>
+            <strong>Mensagem enviada!</strong><br />
+            <span style="color: var(--gray); font-size: 0.9rem"
+              >Entraremos em contato em breve pelo WhatsApp.</span
+            >
+          </div>
+
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Nome Completo *</label>
+                <input type="text" id="fname" placeholder="Seu nome" required />
+              </div>
+              <div class="form-group">
+                <label>Telefone / WhatsApp *</label>
+                <input
+                  type="tel"
+                  id="fphone"
+                  placeholder="(22) 9XXXX-XXXX"
+                  required
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Qual é o seu objetivo? *</label>
+              <select id="fgoal" required>
+                <option value="" disabled selected>
+                  Selecione seu objetivo
+                </option>
+                <option>Ganhar massa muscular</option>
+                <option>Emagrecer / Definição</option>
+                <option>Condicionamento físico</option>
+                <option>Qualidade de vida</option>
+                <option>Reabilitação / Saúde</option>
+                <option>Outro</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Mensagem</label>
+              <textarea
+                id="fmsg"
+                placeholder="Conte um pouco sobre você e sua rotina..."
+              ></textarea>
+            </div>
+            <button
+              type="submit"
+              class="btn-primary"
+              style="width: 100%; justify-content: center; padding: 18px"
+            >
+              <span>Quero Fazer uma Aula Experimental</span>
+              <i class="fas fa-arrow-right"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+     FOOTER
+     ============================================================ -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="footer-logo">MONSTROS.</div>
+          <p class="footer-tagline">
+            O maior centro de treinamento de Saquarema. Aqui, cada treino é um
+            passo rumo à sua melhor versão.
+          </p>
+          <div class="footer-socials">
+            <a
+              href="https://www.instagram.com/cfdosmonstros/"
+              target="_blank"
+              class="social-btn"
+              title="Instagram"
+            >
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a
+              href="https://wa.me/5522997929646"
+              target="_blank"
+              class="social-btn"
+              title="WhatsApp"
+            >
+              <i class="fab fa-whatsapp"></i>
+            </a>
+            <a
+              href="https://www.google.com/maps/search/Academia+dos+Monstros+Saquarema"
+              target="_blank"
+              class="social-btn"
+              title="Google Maps"
+            >
+              <i class="fab fa-google"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Links Rápidos</h4>
+          <ul>
+            <li><a href="#sobre">Sobre Nós</a></li>
+            <li><a href="#modalidades">Modalidades</a></li>
+            <li><a href="#diferenciais">Diferenciais</a></li>
+            <li><a href="#horarios">Horários</a></li>
+            <li><a href="#depoimentos">Avaliações</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Modalidades</h4>
+          <ul>
+            <li><a href="#modalidades">Musculação</a></li>
+            <li><a href="#modalidades">Circuito Funcional</a></li>
+            <li><a href="#modalidades">Jump</a></li>
+            <li><a href="#modalidades">Dança</a></li>
+            <li><a href="#modalidades">Step</a></li>
+            <li><a href="#modalidades">GAP</a></li>
+            <li><a href="#modalidades">Alongamento</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Funcionamento</h4>
+          <div class="footer-hours">
+            <div class="hour-row">
+              <strong>Seg – Sex</strong><span>06h – 22h</span>
+            </div>
+            <div class="hour-row">
+              <strong>Sábado</strong><span>08h – 14h</span>
+            </div>
+            <div class="hour-row">
+              <strong>Domingo</strong><span>Fechado</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-copy">
+          © 2025 Academia dos Monstros · Todos os direitos reservados<br />
+          Rua José Martinelli, 31 – São Geraldo, Saquarema – RJ · (22)
+          99792-9646
+        </div>
+        <div class="footer-phrase">Sua evolução começa aqui.</div>
+      </div>
+    </footer>
+
+    <!-- ============================================================
+     FLOATING BUTTONS
+     ============================================================ -->
+    <div class="fab-container">
+      <button
+        class="fab-top"
+        id="fabTop"
+        onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+        aria-label="Voltar ao topo"
+      >
+        <i class="fas fa-chevron-up"></i>
+      </button>
+      <a
+        href="https://wa.me/5522997929646?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20aula%20experimental%20na%20Academia%20dos%20Monstros."
+        target="_blank"
+        class="fab-whatsapp"
+      >
+        <i class="fab fa-whatsapp"></i>
+        <span>Fale Conosco</span>
+      </a>
+    </div>
+
+    <!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+      // ── Init AOS ──
+      AOS.init({
+        once: true,
+        offset: 60,
+        duration: 700,
+        easing: "ease-out-cubic",
+      });
+
+      // ── Loader ──
+      window.addEventListener("load", () => {
+        setTimeout(() => {
+          document.getElementById("loader").classList.add("hidden");
+          document.body.style.cursor = "none";
+        }, 2200);
+      });
+
+      // ── Custom Cursor ──
+      const cursor = document.getElementById("cursor");
+      const ring = document.getElementById("cursorRing");
+      let mx = 0,
+        my = 0,
+        rx = 0,
+        ry = 0;
+      window.addEventListener("mousemove", (e) => {
+        mx = e.clientX;
+        my = e.clientY;
+        cursor.style.transform = `translate(${mx - 6}px,${my - 6}px)`;
+      });
+      function lerp(a, b, t) {
+        return a + (b - a) * t;
+      }
+      function animRing() {
+        rx = lerp(rx, mx, 0.12);
+        ry = lerp(ry, my, 0.12);
+        ring.style.transform = `translate(${rx - 18}px,${ry - 18}px)`;
+        requestAnimationFrame(animRing);
+      }
+      animRing();
+      document
+        .querySelectorAll("a,button,.modal-card,.dif-item,.ig-item,.time-pill")
+        .forEach((el) => {
+          el.addEventListener("mouseenter", () => {
+            cursor.style.transform += " scale(2)";
+            cursor.style.background = "var(--neon)";
+            ring.style.opacity = ".3";
+          });
+          el.addEventListener("mouseleave", () => {
+            cursor.style.background = "var(--neon)";
+            ring.style.opacity = "1";
+          });
+        });
+
+      // ── Navbar ──
+      const navbar = document.getElementById("navbar");
+      window.addEventListener("scroll", () => {
+        navbar.classList.toggle("scrolled", window.scrollY > 60);
+        document
+          .getElementById("fabTop")
+          .classList.toggle("show", window.scrollY > 400);
+      });
+
+      // ── Hamburger ──
+      const ham = document.getElementById("hamburger");
+      const mobileNav = document.getElementById("mobileNav");
+      ham.addEventListener("click", () => {
+        ham.classList.toggle("open");
+        mobileNav.classList.toggle("open");
+        document.body.style.overflow = mobileNav.classList.contains("open")
+          ? "hidden"
+          : "";
+      });
+      document.querySelectorAll(".mob-link").forEach((l) => {
+        l.addEventListener("click", () => {
+          ham.classList.remove("open");
+          mobileNav.classList.remove("open");
+          document.body.style.overflow = "";
+        });
+      });
+
+      // ── Swiper ──
+      new Swiper(".mySwiper", {
+        slidesPerView: 1,
+        spaceBetween: 24,
+        autoplay: { delay: 4000, disableOnInteraction: false },
+        loop: true,
+        pagination: { el: ".swiper-pagination", clickable: true },
+        breakpoints: {
+          640: { slidesPerView: 2 },
+          1024: { slidesPerView: 3 },
+        },
+      });
+
+      // ── Counter Animation ──
+      function animateCounters() {
+        document.querySelectorAll(".stat-num").forEach((el) => {
+          const text = el.textContent;
+          const match = text.match(/[\d,.]+/);
+          if (!match) return;
+          const raw = match[0].replace(/[,\.]/g, "");
+          const end = parseInt(raw);
+          if (isNaN(end)) return;
+          const prefix = text.includes("+") ? "+" : "";
+          const suffix = text.replace(/[\d,.\+]/g, "").trim();
+          let start = 0;
+          const dur = 1800;
+          const step = dur / 60;
+          const inc = end / 60;
+          const timer = setInterval(() => {
+            start += inc;
+            if (start >= end) {
+              start = end;
+              clearInterval(timer);
+            }
+            const display =
+              start >= 1000
+                ? (start / 1000).toFixed(1) + "K"
+                : Math.round(start);
+            el.textContent = prefix + display + suffix;
+          }, step);
+        });
+      }
+      let countersRan = false;
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting && !countersRan) {
+              countersRan = true;
+              animateCounters();
+            }
+          });
+        },
+        { threshold: 0.3 },
+      );
+      const statsGrid = document.querySelector(".stats-grid");
+      if (statsGrid) observer.observe(statsGrid);
+
+      // ── Form submit ──
+      document
+        .getElementById("contactForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const name = document.getElementById("fname").value.trim();
+          const phone = document.getElementById("fphone").value.trim();
+          const goal = document.getElementById("fgoal").value;
+          const msg = document.getElementById("fmsg").value.trim();
+          if (!name || !phone || !goal) {
+            const inputs = [
+              document.getElementById("fname"),
+              document.getElementById("fphone"),
+              document.getElementById("fgoal"),
+            ];
+            inputs.forEach((i) => {
+              if (!i.value.trim()) {
+                i.style.borderColor = "var(--red)";
+                setTimeout(() => (i.style.borderColor = ""), 2000);
+              }
+            });
+            return;
+          }
+          const text = encodeURIComponent(
+            `Olá! Sou ${name}.\nTelefone: ${phone}\nObjetivo: ${goal}\n${msg ? "Mensagem: " + msg : ""}\n\nGostaria de agendar uma aula experimental!`,
+          );
+          window.open(`https://wa.me/5522997929646?text=${text}`, "_blank");
+          this.reset();
+          document.getElementById("formSuccess").style.display = "block";
+          setTimeout(
+            () =>
+              (document.getElementById("formSuccess").style.display = "none"),
+            6000,
+          );
+        });
+
+      // ── Phone mask ──
+      document.getElementById("fphone").addEventListener("input", function () {
+        let v = this.value.replace(/\D/g, "");
+        if (v.length > 11) v = v.slice(0, 11);
+        if (v.length > 2) v = "(" + v.slice(0, 2) + ") " + v.slice(2);
+        if (v.length > 10) v = v.slice(0, 10) + "-" + v.slice(10);
+        this.value = v;
+      });
+
+      // ── Parallax on hero ──
+      window.addEventListener("scroll", () => {
+        const y = window.scrollY;
+        const hBg = document.querySelector(".hero-bg");
+        const hGrid = document.querySelector(".hero-grid");
+        if (hBg) hBg.style.transform = `translateY(${y * 0.3}px)`;
+        if (hGrid) hGrid.style.transform = `translateY(${y * 0.15}px)`;
+      });
+
+      // ── Smooth scroll for all anchors ──
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener("click", (e) => {
+          const target = document.querySelector(a.getAttribute("href"));
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+
+      // ── IG items hover effect ──
+      document.querySelectorAll(".ig-item").forEach((item) => {
+        item.addEventListener("click", () => {
+          window.open("https://www.instagram.com/cfdosmonstros/", "_blank");
+        });
+      });
+
+      // ── Neon glow animation on hero title ──
+      const neonGlow = document.querySelector(".hero-title .line2");
+      if (neonGlow) {
+        setInterval(() => {
+          neonGlow.style.filter = `drop-shadow(0 0 ${20 + Math.random() * 20}px rgba(0,194,255,${0.3 + Math.random() * 0.3}))`;
+        }, 1500);
+      }
+    </script>
+  </body>
+</html>
